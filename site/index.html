@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開源精選週報 oss-weekly-zh</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--card:#f7f7f8;--accent:#0969da;--border:#e1e4e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9aa4b2;--card:#161b22;--accent:#58a6ff;--border:#30363d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+header,main,footer{max-width:960px;margin:0 auto;padding:20px}
+h1{font-size:clamp(24px,5vw,36px);margin:8px 0}
+.sub{color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filters button{padding:6px 14px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--fg);cursor:pointer}
+.filters button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header,main,footer{padding:14px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.card h3{margin:0 0 6px;font-size:17px;word-break:break-all}
+.card a{color:var(--accent);text-decoration:none}
+.meta{color:var(--muted);font-size:14px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-right:6px}
+footer{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>開源精選週報</h1>
+<p class="sub">每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。第 0 期（試刊號）・2026-12-14 ～ 12-20</p>
+<div class="filters" id="filters"></div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<footer>篩選原則：排除刷星嫌疑、純清單與話題型專案；同類只留最能回答「適合誰」的。資料來源：gittrend.io 週榜（試刊號），正式版改用 GitHub API。</footer>
+<script>
+const items=[
+{n:"Ray-lea/Argus",c:"開發工具",s:"+11.1k",d:"Rust 寫的 Windows 工作管理員，快又輕。",w:"Windows 開發者、對 Rust GUI 有興趣的人",v:"值得試"},
+{n:"ClickHouse/ClickStack",c:"後端",s:"+10.0k",d:"開源可觀測性平台，統一 logs、metrics、traces。",w:"後端／SRE、評估 Datadog 替代方案的團隊",v:"值得關注"},
+{n:"LewisOrton/tailremote",c:"開發工具",s:"+10.4k",d:"0.5 MB 的遠端桌面，透過 Tailscale 或區網連線。",w:"常遠端連回自己電腦的人",v:"觀望"},
+{n:"gelenmedya/rustyfiles",c:"開發工具",s:"+7.7k",d:"Rust 寫的檔案管理員，雙窗格、快速預覽。",w:"受夠 Finder／檔案總管速度的人",v:"值得試"},
+{n:"jonathanmuller/NoModem",c:"其他",s:"+5.2k",d:"用 ESP32-S3 以軟體定義無線電實作 LTE。",w:"嵌入式、無線通訊愛好者",v:"當技術展示看"},
+{n:"gary23w/f-ck_data_brokers",c:"資安",s:"+4.8k",d:"自動向資料仲介要求刪除個資的 Python 腳本。",w:"在意隱私的人",v:"概念值得學"},
+{n:"shanraisshan/claude-code-best-practice",c:"AI",s:"+4.6k",d:"Claude Code 實戰指南：Subagents、Skills、Hooks、MCP。",w:"正在用 Claude Code 的開發者",v:"值得收藏"},
+{n:"debpalash/VoiceStudio",c:"AI",s:"+4.5k",d:"本地運行的語音工作室，聲音克隆與配音。",w:"做影音內容、需要配音的人",v:"值得試"},
+{n:"magnitudedev/magnitude",c:"AI",s:"+4.4k",d:"把大模型攤到 GPU+RAM+SSD 上跑的推論引擎。",w:"想在本機跑大模型的人",v:"觀望"},
+{n:"mksglu/context-mode",c:"AI",s:"+4.1k",d:"幫 coding agent 省 context，本地、零遙測。",w:"重度使用 coding agent 的人",v:"值得試"}
+];
+const cats=["全部",...new Set(items.map(i=>i.c))];
+const filters=document.getElementById('filters'),grid=document.getElementById('grid');
+function render(cat){
+ grid.innerHTML=items.filter(i=>cat==="全部"||i.c===cat).map((i,idx)=>`<article class="card"><h3>${idx+1}. <a href="https://github.com/${i.n}" target="_blank" rel="noopener">${i.n}</a></h3><p class="meta"><span class="tag">${i.c}</span>本週 ${i.s} 星</p><p>${i.d}</p><p><strong>適合誰：</strong>${i.w}</p><p><strong>值不值得試：</strong>${i.v}</p></article>`).join('');
+ [...filters.children].forEach(b=>b.classList.toggle('active',b.textContent===cat));
+}
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>render(c);filters.appendChild(b);});
+render("全部");
+</script>
+</body>
+</html>
