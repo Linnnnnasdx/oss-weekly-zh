@@ -3,9 +3,10 @@
 Python 3.12 + FastAPI。負責抓 GitHub API、篩選分類、保存歷史數據，
 並提供排行榜、分類、搜尋與歷史期數 API 給前端（Vue 3 + Vite）使用。
 
-目前階段：**骨架**（2026-12-22）。只有根目錄與健康檢查 endpoint，
-資料庫 schema 與排行榜 API 在後續步驟加入；期間網站由 `docs/` 的
-靜態版維持上線，不中斷。
+目前階段：**骨架 + 資料庫 schema**（2026-12-23）。已有根目錄與
+健康檢查 endpoint，以及 SQLite 資料庫 schema（分類、期數、專案）；
+排行榜 API 與抓取腳本在後續步驟加入。期間網站由 `docs/` 的靜態版
+維持上線，不中斷。
 
 ## 結構
 
@@ -14,11 +15,34 @@ backend/
 ├── app/
 │   ├── __init__.py   # 套件版本
 │   ├── config.py     # 環境變數設定（Settings）
-│   └── main.py       # FastAPI app factory、/ 與健康檢查
+│   ├── db.py         # SQLite 連線、初始化、分類種子資料
+│   ├── schema.sql    # 資料庫 schema（分類／期數／專案／期數-專案關聯）
+│   └── main.py       # FastAPI app factory、/ 與健康檢查、啟動時建表
 ├── tests/
-│   └── test_health.py
+│   ├── test_health.py
+│   └── test_db.py
 ├── requirements.txt
 └── requirements-dev.txt
+```
+
+## 資料庫（SQLite）
+
+核心三張表，另加一張關聯表保存每期入選紀錄：
+
+| 表 | 用途 |
+|---|---|
+| `categories` | 分類（AI、開發工具、前端、後端、資料、資安、其他），啟動時自動種子 |
+| `issues` | 期數（期號、年/週、期間、草稿/已發布、星數來源註記） |
+| `projects` | 專案（GitHub 資訊、星數、語言、授權、分類） |
+| `issue_projects` | 某專案在某期的排名、當期星數快照與繁中判斷（這是什麼／適合誰／值不值得試／驗證方式） |
+
+同一專案可以跨期再次入選，每期的排名與星數各自保留，不會被新一期覆寫。
+
+初始化（冪等，伺服器啟動時也會自動執行）：
+
+```bash
+cd backend
+python -m app.db --check   # 建表 + 種子分類，並印出各表筆數
 ```
 
 ## 本地執行
@@ -43,7 +67,7 @@ uvicorn app.main:app --reload
 |---|---|---|
 | `OSS_WEEKLY_APP_NAME` | `oss-weekly-zh` | 服務名稱 |
 | `OSS_WEEKLY_ENV` | `development` | 執行環境標籤 |
-| `OSS_WEEKLY_DATABASE_URL` | `sqlite:///./oss_weekly.db` | 資料庫位置（schema 步驟起使用） |
+| `OSS_WEEKLY_DATABASE_URL` | `sqlite:///./oss_weekly.db` | SQLite 資料庫位置 |
 
 ## 測試
 
