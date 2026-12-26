@@ -3,7 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>開源精選週報 oss-weekly-zh</title>
+<title>開源精選週報 oss-weekly-zh｜每週精選 10 個 GitHub 開源專案</title>
+<meta name="description" content="繁體中文開源精選週報：每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試，避開炒作與刷星專案。">
+<meta name="keywords" content="開源,GitHub,週報,繁體中文,open source,trending,精選">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0969da">
+<link rel="canonical" href="https://linnnnnasdx.github.io/oss-weekly-zh/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="開源精選週報 oss-weekly-zh">
+<meta property="og:title" content="開源精選週報 oss-weekly-zh">
+<meta property="og:description" content="每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。">
+<meta property="og:url" content="https://linnnnnasdx.github.io/oss-weekly-zh/">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="開源精選週報 oss-weekly-zh">
+<meta name="twitter:description" content="每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"開源精選週報 oss-weekly-zh","url":"https://linnnnnasdx.github.io/oss-weekly-zh/","inLanguage":"zh-Hant","description":"繁體中文開源精選週報：每週精選 10 個 GitHub 熱門開源專案，說明這是什麼、適合誰、值不值得試。"}
+</script>
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--card:#f7f7f8;--accent:#0969da;--border:#e1e4e8}
 @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9aa4b2;--card:#161b22;--accent:#58a6ff;--border:#30363d}}
@@ -22,16 +39,32 @@ h1{font-size:clamp(24px,5vw,36px);margin:8px 0}
 .meta{color:var(--muted);font-size:14px}
 .tag{display:inline-block;font-size:12px;border:1px solid var(--border);border-radius:999px;padding:1px 8px;margin-right:6px}
 footer{color:var(--muted);font-size:14px}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px}
+nav a{color:var(--accent);text-decoration:none;font-weight:600}
+.archive{margin-top:36px;border-top:1px solid var(--border);padding-top:8px}
+.archive li{margin:6px 0}
+.archive a{color:var(--accent);text-decoration:none}
 </style>
 </head>
 <body>
 <header>
 <h1>開源精選週報</h1>
 <p class="sub">每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。第 0 期（試刊號）・2026-12-14 ～ 12-20</p>
+<nav aria-label="主要導覽"><a href="./">最新一期</a><a href="archive.html">歷史存檔</a><a href="https://github.com/Linnnnnasdx/oss-weekly-zh" target="_blank" rel="noopener">GitHub repo</a></nav>
 <div class="filters" id="filters"></div>
 </header>
-<main><div class="grid" id="grid"></div></main>
-<footer>篩選原則：排除刷星嫌疑、純清單與話題型專案；同類只留最能回答「適合誰」的。資料來源：gittrend.io 週榜（試刊號），正式版改用 GitHub API。</footer>
+<main><div class="grid" id="grid"></div>
+<section class="archive" aria-labelledby="archive-title">
+<h2 id="archive-title">歷史存檔</h2>
+<ul>
+<li><a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/weekly/2026-W51.md" target="_blank" rel="noopener">第 0 期（試刊號）・2026-W51</a> <span class="meta">2026-12-14 ～ 12-20</span></li>
+<li><a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/analyses/2026-12-24-clickstack.md" target="_blank" rel="noopener">專案深度分析 #1：ClickHouse/ClickStack</a> <span class="meta">2026-12-24（讀文件與 repo 資料，未實測）</span></li>
+<li>第 1 期（正式版）<span class="meta">預定 2026-12-28 發布</span></li>
+</ul>
+<p><a href="archive.html">查看完整歷史存檔頁 →</a></p>
+</section>
+</main>
+<footer>篩選原則：排除刷星嫌疑、純清單與話題型專案；同類只留最能回答「適合誰」的。資料來源：gittrend.io 週榜（試刊號），正式版改用 GitHub API。歷史存檔與深度分析見 <a href="archive.html">存檔頁</a>。</footer>
 <script>
 const items=[
 {n:"Ray-lea/Argus",c:"開發工具",s:"+11.1k",d:"Rust 寫的 Windows 工作管理員，快又輕。",w:"Windows 開發者、對 Rust GUI 有興趣的人",v:"值得試"},

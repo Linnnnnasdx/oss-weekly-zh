@@ -6,7 +6,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 ## 網站
 
-**https://linnnnnasdx.github.io/oss-weekly-zh/**
+**https://linnnnnasdx.github.io/oss-weekly-zh/**（[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
 
 ## 最新一期：第 0 期（試刊號）2026-12-14 ～ 12-20
 
@@ -31,16 +31,25 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 - 同類專案再熱門，也只留最能回答「適合誰」的。
 - 每個入選專案必須能回答「這是什麼、適合誰、值不值得試」。
 
+## 歷史存檔與深度分析
+
+- [歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html) — 歷期排行榜與深度分析索引
+- [第 0 期（試刊號）2026-W51](weekly/2026-W51.md) — 2026-12-14 ～ 12-20
+- [專案深度分析 #1：ClickHouse/ClickStack](analyses/2026-12-24-clickstack.md) — 2026-12-24（讀文件與 repo 資料，未實測）
+- 第 1 期（正式版）預定 2026-12-28 發布
+
 ## 技術架構
 
-前後端分離：Python 3.12 + FastAPI 後端、Vue 3 + Vite 前端、SQLite 資料庫、RWD 網站。分階段導入中，目前上線為靜態版。
+前後端分離：Python 3.12 + FastAPI 後端、Vue 3 + Vite 前端、SQLite 資料庫、RWD 網站。分階段導入中，目前上線為靜態版；後端已完成 FastAPI 骨架、SQLite schema 與 GitHub API 候選抓取腳本，前端框架版尚未建立。
 
 ## 結構
 
 - `weekly/` — 每期排行榜存檔（Markdown）
-- `docs/` — 網站（GitHub Pages）
-- `backend/` — FastAPI 後端（建置中）
-- `frontend/` — Vue 3 前端（建置中）
+- `analyses/` — 專案深度分析
+- `docs/` — 網站（GitHub Pages 上線版，含首頁、歷史存檔頁、robots.txt、sitemap.xml）
+- `site/` — 網站靜態版原始檔（與 `docs/` 同步維護，改網站時兩份都要更新）
+- `backend/` — FastAPI 後端與抓取腳本（建置中）
+- `CHANGELOG.md` — 每日更新紀錄
 
 ## 授權
 
