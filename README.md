@@ -36,7 +36,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 - [歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html) — 歷期排行榜與深度分析索引
 - [第 0 期（試刊號）2026-W51](weekly/2026-W51.md) — 2026-12-14 ～ 12-20
 - [專案深度分析 #1：ClickHouse/ClickStack](analyses/2026-12-24-clickstack.md) — 2026-12-24（讀文件與 repo 資料，未實測）
-- 第 1 期（正式版）預定 2026-12-28 發布
+- 第 1 期（正式版）預定 2026-12-28 發布，[候選清單](candidates/2026-W53.md)已於 2026-12-27 預備
 
 ## 技術架構
 
@@ -45,6 +45,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 ## 結構
 
 - `weekly/` — 每期排行榜存檔（Markdown）
+- `candidates/` — 每週日預備的下期候選清單（篩選過程與備選名單）
 - `analyses/` — 專案深度分析
 - `docs/` — 網站（GitHub Pages 上線版，含首頁、歷史存檔頁、robots.txt、sitemap.xml）
 - `site/` — 網站靜態版原始檔（與 `docs/` 同步維護，改網站時兩份都要更新）
