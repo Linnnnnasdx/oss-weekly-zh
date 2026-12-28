@@ -6,7 +6,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 ## 網站
 
-**https://linnnnnasdx.github.io/oss-weekly-zh/**（[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
+**[https://linnnnnasdx.github.io/oss-weekly-zh/](https://linnnnnasdx.github.io/oss-weekly-zh/)**（[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
 
 ## 最新一期：第 1 期 2026-12-21 ～ 12-27（2026-12-28 發布）
 
