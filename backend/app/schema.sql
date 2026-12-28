@@ -1,6 +1,7 @@
 -- oss-weekly-zh SQLite schema (2026-12-23)
 --
--- Core tables: categories (分類), issues (期數), projects (專案).
+-- Core tables: categories (分類), issues (期數), projects (專案),
+-- star_snapshots (每日星數快照，供分類榜計算本週成長).
 -- issue_projects links a project into a specific issue, because the same
 -- project can appear in several weeks and each appearance has its own
 -- rank, star snapshot and editorial judgement. Keeping those fields on
@@ -96,6 +97,26 @@ CREATE TABLE IF NOT EXISTS issue_projects (
     UNIQUE (issue_id, project_id),
     UNIQUE (issue_id, rank)
 );
+
+-- Daily star snapshots: one row per project per day. Category rankings
+-- rank by weekly growth (today minus 7 days ago), which is only
+-- computable if snapshots accumulate before they are needed. The same
+-- data is exported weekly to data/snapshots/YYYY-MM-DD.json in the repo
+-- so the baseline survives outside any single database.
+CREATE TABLE IF NOT EXISTS star_snapshots (
+    id          INTEGER PRIMARY KEY,
+    project_id  INTEGER NOT NULL REFERENCES projects (id) ON DELETE CASCADE,
+    snapshot_on TEXT NOT NULL,  -- ISO date YYYY-MM-DD
+    stars_total INTEGER NOT NULL CHECK (stars_total >= 0),
+    source      TEXT NOT NULL DEFAULT 'github-search-api',
+    created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    UNIQUE (project_id, snapshot_on)
+);
+
+CREATE INDEX IF NOT EXISTS idx_star_snapshots_date
+    ON star_snapshots (snapshot_on);
+CREATE INDEX IF NOT EXISTS idx_star_snapshots_project_date
+    ON star_snapshots (project_id, snapshot_on);
 
 CREATE INDEX IF NOT EXISTS idx_projects_category
     ON projects (category_id);

@@ -74,6 +74,118 @@ class Candidate:
     is_archived: bool
     pushed_at: str | None
 
+# --- Category classification -------------------------------------------------
+# One primary category per project, for the weekly category rankings.
+# Topic tags alone are not enough (many repos have none, and supply in
+# games/devops/security is thin), so scoring combines topics (strong
+# signal) with name/description keywords (weaker). Ties break toward the
+# more specific category: a self-hosted AI chat is "self-hosted" first,
+# because that is the shelf readers browse for it.
+CATEGORY_RULES: dict[str, tuple[frozenset[str], tuple[str, ...]]] = {
+    "self-hosted": (
+        frozenset({"self-hosted", "selfhosted", "homelab", "home-server"}),
+        ("self-hosted", "self hosted", "homelab", "home server",
+         "docker compose", "自架", "自托管"),
+    ),
+    "security": (
+        frozenset({"security", "privacy", "encryption", "pentesting",
+                   "vulnerability", "cybersecurity", "infosec"}),
+        ("security", "privacy", "encrypt", "password manager",
+         "vulnerab", "pentest", "malware", "firewall", "資安", "加密"),
+    ),
+    "devops": (
+        frozenset({"devops", "kubernetes", "docker", "ci-cd", "monitoring",
+                   "observability", "infrastructure", "terraform",
+                   "deployment", "sre"}),
+        ("kubernetes", "k8s", "docker", "devops", "ci/cd", "deployment",
+         "monitoring", "observability", "infrastructure as code",
+         "terraform", "load balancer", "reverse proxy", "監控", "部署"),
+    ),
+    "mobile": (
+        frozenset({"android", "ios", "mobile", "react-native", "flutter",
+                   "kotlin-multiplatform"}),
+        ("android app", "ios app", "for android", "for ios",
+         "mobile app", "iphone", "ipad", "手機", "行動裝置"),
+    ),
+    "games": (
+        frozenset({"game", "games", "gamedev", "game-engine", "gaming",
+                   "godot", "unity", "emulator"}),
+        ("game engine", "video game", "roguelike", "platformer",
+         "emulator", "遊戲", "模擬器"),
+    ),
+    "desktop": (
+        frozenset({"desktop-app", "desktop", "productivity", "notes",
+                   "note-taking", "electron", "tauri", "windows-app",
+                   "macos-app", "linux-app"}),
+        ("desktop app", "for windows", "for macos", "for linux",
+         "note-taking", "notes app", "productivity", "桌面", "筆記"),
+    ),
+    "ai": (
+        frozenset({"ai", "llm", "machine-learning", "deep-learning",
+                   "ai-agent", "agents", "rag", "nlp", "computer-vision",
+                   "generative-ai", "chatgpt", "openai"}),
+        ("llm", "ai agent", "machine learning", "deep learning",
+         "neural", "inference", "chatbot", "rag ", "embedding",
+         "人工智慧", "大模型", "推論引擎"),
+    ),
+    "data": (
+        frozenset({"database", "data", "etl", "analytics", "data-pipeline",
+                   "sql", "data-visualization", "big-data"}),
+        ("database", "data pipeline", "etl", "analytics", "sql ",
+         "data extraction", "web scraping", "資料庫", "資料管線"),
+    ),
+    "frontend": (
+        frozenset({"frontend", "react", "vue", "css", "ui", "ui-components",
+                   "nextjs", "svelte", "web-components", "design-system"}),
+        ("ui component", "component library", "css ", "react ",
+         "vue ", "frontend", "design system", "前端"),
+    ),
+    "backend": (
+        frozenset({"backend", "api", "web-framework", "server", "rest-api",
+                   "graphql", "microservices"}),
+        ("web framework", "rest api", "graphql", "api server",
+         "backend", "http server", "後端"),
+    ),
+    "devtools": (
+        frozenset({"cli", "developer-tools", "devtools", "editor",
+                   "terminal", "compiler", "linter", "debugger",
+                   "build-tool", "code-editor"}),
+        ("cli ", "command-line", "command line", "terminal", "editor",
+         "compiler", "linter", "debugger", "developer tool",
+         "開發工具", "編輯器"),
+    ),
+}
+
+# Tie-break order: most specific shelf first.
+_CATEGORY_PRIORITY = tuple(CATEGORY_RULES)
+
+
+def classify_candidate(
+    name: str,
+    description: str,
+    topics: Sequence[str] = (),
+) -> str:
+    """Return the primary category slug for one repository.
+
+    Topics score 3, a keyword in the name scores 2, in the description 1.
+    No signal at all falls back to ``other`` (a label, never ranked).
+    """
+    topic_set = {t.lower() for t in topics}
+    name_l = name.lower().replace("-", " ").replace("_", " ")
+    desc_l = (description or "").lower()
+    best_slug, best_score = "other", 0
+    for slug in _CATEGORY_PRIORITY:
+        rule_topics, keywords = CATEGORY_RULES[slug]
+        score = 3 * len(topic_set & rule_topics)
+        for kw in keywords:
+            if kw in name_l:
+                score += 2
+            elif kw in desc_l:
+                score += 1
+        if score > best_score:
+            best_slug, best_score = slug, score
+    return best_slug
+
 
 def build_query(
     *,
@@ -205,8 +317,11 @@ def upsert_candidates(
 
     Matching is by ``github_id`` first (stable across renames), then by
     ``full_name`` (a manually curated row may exist before its first
-    fetch). Editorial state is preserved: ``category_id`` is never
-    overwritten, so re-fetching cannot undo a classification.
+    fetch). Editorial state is preserved: an existing non-``other``
+    ``category_id`` is never overwritten, so re-fetching cannot undo a
+    manual classification; unclassified rows get ``classify_candidate``.
+    Every upsert also records a ``star_snapshots`` row for the fetch
+    date, which is what weekly-growth category rankings are built on.
     """
     stamp = fetched_at or datetime.now(timezone.utc).strftime(
         "%Y-%m-%dT%H:%M:%SZ"
@@ -214,7 +329,8 @@ def upsert_candidates(
     inserted = updated = 0
     for cand in candidates:
         row = conn.execute(
-            "SELECT id FROM projects WHERE github_id = ? OR full_name = ?"
+            "SELECT id, category_id FROM projects"
+            " WHERE github_id = ? OR full_name = ?"
             " ORDER BY (github_id = ?) DESC LIMIT 1",
             (cand.github_id, cand.full_name, cand.github_id),
         ).fetchone()
@@ -243,11 +359,17 @@ def upsert_candidates(
                     github_id, owner, name, full_name, html_url,
                     description, homepage, language, license_spdx,
                     topics, stars_total, forks_count, open_issues_count,
-                    is_archived, pushed_at, fetched_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    is_archived, pushed_at, fetched_at, category_id
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                          (SELECT id FROM categories WHERE slug = ?))
                 """,
-                values,
+                (*values, classify_candidate(
+                    cand.name, cand.description, cand.topics)),
             )
+            project_id = conn.execute(
+                "SELECT id FROM projects WHERE github_id = ?",
+                (cand.github_id,),
+            ).fetchone()["id"]
             inserted += 1
         else:
             conn.execute(
@@ -263,7 +385,29 @@ def upsert_candidates(
                 """,
                 (*values, row["id"]),
             )
+            project_id = row["id"]
+            # Fill in classification only where nobody has decided yet:
+            # NULL, or the catch-all 'other' label.
+            conn.execute(
+                """
+                UPDATE projects SET category_id =
+                    (SELECT id FROM categories WHERE slug = ?)
+                WHERE id = ? AND (category_id IS NULL OR category_id =
+                    (SELECT id FROM categories WHERE slug = 'other'))
+                """,
+                (classify_candidate(cand.name, cand.description,
+                                    cand.topics), project_id),
+            )
             updated += 1
+        conn.execute(
+            """
+            INSERT INTO star_snapshots (project_id, snapshot_on, stars_total)
+            VALUES (?, ?, ?)
+            ON CONFLICT (project_id, snapshot_on)
+            DO UPDATE SET stars_total = excluded.stars_total
+            """,
+            (project_id, stamp[:10], cand.stars_total),
+        )
     conn.commit()
     return inserted, updated
 

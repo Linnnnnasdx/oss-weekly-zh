@@ -24,7 +24,8 @@ def test_init_creates_core_tables_and_seeds_categories(conn: sqlite3.Connection)
             "SELECT name FROM sqlite_master WHERE type = 'table'"
         )
     }
-    assert {"categories", "issues", "projects", "issue_projects"} <= tables
+    assert {"categories", "issues", "projects", "issue_projects",
+            "star_snapshots"} <= tables
 
     slugs = [
         row["slug"]
@@ -32,14 +33,16 @@ def test_init_creates_core_tables_and_seeds_categories(conn: sqlite3.Connection)
             "SELECT slug FROM categories ORDER BY sort_order"
         )
     ]
-    assert slugs == ["ai", "devtools", "frontend", "backend", "data", "security", "other"]
-    assert table_counts(conn)["categories"] == 7
+    assert slugs == ["ai", "devtools", "frontend", "backend", "data",
+                     "security", "desktop", "mobile", "games", "devops",
+                     "self-hosted", "other"]
+    assert table_counts(conn)["categories"] == 12
 
 
 def test_init_is_idempotent(conn: sqlite3.Connection) -> None:
     init_db(conn)
     init_db(conn)
-    assert table_counts(conn)["categories"] == 7
+    assert table_counts(conn)["categories"] == 12
 
 
 def test_project_can_appear_in_two_issues_with_separate_snapshots(
@@ -144,3 +147,32 @@ def test_sqlite_path_from_url() -> None:
     assert sqlite_path_from_url("sqlite:///:memory:") == ":memory:"
     with pytest.raises(ValueError):
         sqlite_path_from_url("postgresql://localhost/oss")
+
+
+def test_star_snapshots_one_row_per_project_per_day(conn: sqlite3.Connection) -> None:
+    project_id = conn.execute(
+        "INSERT INTO projects (owner, name, full_name, html_url)"
+        " VALUES ('example', 'tool', 'example/tool',"
+        "         'https://github.com/example/tool')"
+    ).lastrowid
+    for day, stars in (("2026-12-21", 100), ("2026-12-28", 450)):
+        conn.execute(
+            "INSERT INTO star_snapshots (project_id, snapshot_on, stars_total)"
+            " VALUES (?, ?, ?)",
+            (project_id, day, stars),
+        )
+    # Weekly growth is the difference between the two snapshots.
+    growth = conn.execute(
+        "SELECT (SELECT stars_total FROM star_snapshots"
+        "        WHERE project_id = ? AND snapshot_on = '2026-12-28')"
+        "     - (SELECT stars_total FROM star_snapshots"
+        "        WHERE project_id = ? AND snapshot_on = '2026-12-21')",
+        (project_id, project_id),
+    ).fetchone()[0]
+    assert growth == 350
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(
+            "INSERT INTO star_snapshots (project_id, snapshot_on, stars_total)"
+            " VALUES (?, '2026-12-28', 999)",
+            (project_id,),
+        )

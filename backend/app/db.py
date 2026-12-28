@@ -1,8 +1,8 @@
 """SQLite access for oss-weekly-zh.
 
 Deliberately built on the standard-library ``sqlite3`` module: the data
-model is small (categories, issues, projects, and the issue_projects
-link table), and keeping the schema in plain SQL (``schema.sql``) makes
+model is small (categories, issues, projects, issue_projects and
+star_snapshots), and keeping the schema in plain SQL (``schema.sql``) makes
 it readable and portable if the project later moves to PostgreSQL.
 
 Usage:
@@ -29,7 +29,12 @@ DEFAULT_CATEGORIES: tuple[tuple[str, str, str, int], ...] = (
     ("backend", "後端", "伺服器、API 與基礎設施", 40),
     ("data", "資料", "資料庫、分析與資料管線", 50),
     ("security", "資安", "隱私、安全與稽核工具", 60),
-    ("other", "其他", "不屬於以上分類、但值得介紹的專案", 70),
+    ("desktop", "桌面與生產力", "桌面 app、筆記與效率工具", 70),
+    ("mobile", "行動裝置", "Android／iOS app 與行動工具", 80),
+    ("games", "遊戲", "遊戲本體、引擎與模組", 90),
+    ("devops", "DevOps 與基礎設施", "部署、容器、監控與基礎設施", 100),
+    ("self-hosted", "自架服務", "可自行架設的服務與 homelab 工具", 110),
+    ("other", "其他", "不屬於以上分類、但值得介紹的專案（只作標籤，不做分類榜）", 120),
 )
 
 
@@ -91,7 +96,8 @@ def seed_categories(conn: sqlite3.Connection) -> None:
 def table_counts(conn: sqlite3.Connection) -> dict[str, int]:
     """Row counts for the four core tables (used by --check and tests)."""
     counts: dict[str, int] = {}
-    for table in ("categories", "issues", "projects", "issue_projects"):
+    for table in ("categories", "issues", "projects", "issue_projects",
+                  "star_snapshots"):
         row = conn.execute(f"SELECT COUNT(*) AS n FROM {table}").fetchone()
         counts[table] = int(row["n"])
     return counts

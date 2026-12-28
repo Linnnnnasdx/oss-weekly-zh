@@ -14,6 +14,7 @@ from app.db import connect, init_db
 from app.fetch import (
     FetchError,
     build_query,
+    classify_candidate,
     fetch_candidates,
     normalise,
     upsert_candidates,
@@ -159,3 +160,49 @@ def test_upsert_matches_manual_row_by_full_name(conn):
     assert upsert_candidates(conn, [normalise(make_item())]) == (0, 1)
     row = conn.execute("SELECT github_id, stars_total FROM projects").fetchone()
     assert (row["github_id"], row["stars_total"]) == (12345, 1500)
+
+
+def test_classify_uses_topics_and_keywords_not_topics_alone():
+    # Topic signal.
+    assert classify_candidate("x", "", ["self-hosted"]) == "self-hosted"
+    assert classify_candidate("x", "", ["android"]) == "mobile"
+    # No topics: name/description keywords still classify.
+    assert classify_candidate("k8s-watcher", "Kubernetes monitoring") == "devops"
+    assert classify_candidate("notes", "A desktop app for note-taking") == "desktop"
+    assert classify_candidate("quest", "A roguelike video game") == "games"
+    assert classify_candidate("vault", "Password manager with encryption") == "security"
+    assert classify_candidate("engine", "LLM inference engine") == "ai"
+    # Specific shelf wins ties: self-hosted beats ai.
+    assert classify_candidate(
+        "chat", "Self-hosted LLM chat", ["ai", "self-hosted"]
+    ) == "self-hosted"
+    # No signal at all -> other (label only, never ranked).
+    assert classify_candidate("thing", "Something entirely different") == "other"
+
+
+def test_upsert_classifies_and_records_star_snapshot(conn):
+    cand = normalise(make_item(
+        name="homelab", full_name="example/homelab",
+        description="Self-hosted dashboard", topics=["homelab"],
+    ))
+    assert upsert_candidates(conn, [cand], fetched_at="2026-12-28T02:00:00Z") == (1, 0)
+    row = conn.execute(
+        "SELECT c.slug FROM projects p JOIN categories c"
+        " ON c.id = p.category_id WHERE p.full_name = 'example/homelab'"
+    ).fetchone()
+    assert row["slug"] == "self-hosted"
+    snaps = conn.execute(
+        "SELECT snapshot_on, stars_total FROM star_snapshots"
+    ).fetchall()
+    assert [(r["snapshot_on"], r["stars_total"]) for r in snaps] == [
+        ("2026-12-28", 1500)
+    ]
+    # Same-day refetch updates the snapshot instead of duplicating it.
+    refreshed = normalise(make_item(
+        name="homelab", full_name="example/homelab",
+        description="Self-hosted dashboard", topics=["homelab"],
+        stargazers_count=1700,
+    ))
+    upsert_candidates(conn, [refreshed], fetched_at="2026-12-28T09:00:00Z")
+    snaps = conn.execute("SELECT stars_total FROM star_snapshots").fetchall()
+    assert [r["stars_total"] for r in snaps] == [1700]
