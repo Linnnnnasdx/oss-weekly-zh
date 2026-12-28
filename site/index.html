@@ -49,7 +49,7 @@ nav a{color:var(--accent);text-decoration:none;font-weight:600}
 <body>
 <header>
 <h1>開源精選週報</h1>
-<p class="sub">每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。第 0 期（試刊號）・2026-12-14 ～ 12-20</p>
+<p class="sub">每週精選 10 個 GitHub 熱門開源專案，繁中說明這是什麼、適合誰、值不值得試。第 1 期・2026-12-21 ～ 12-27（2026-12-28 發布）</p>
 <nav aria-label="主要導覽"><a href="./">最新一期</a><a href="archive.html">歷史存檔</a><a href="https://github.com/Linnnnnasdx/oss-weekly-zh" target="_blank" rel="noopener">GitHub repo</a></nav>
 <div class="filters" id="filters"></div>
 </header>
@@ -57,31 +57,31 @@ nav a{color:var(--accent);text-decoration:none;font-weight:600}
 <section class="archive" aria-labelledby="archive-title">
 <h2 id="archive-title">歷史存檔</h2>
 <ul>
+<li><a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/weekly/2026-W53.md" target="_blank" rel="noopener">第 1 期・2026-W53</a> <span class="meta">2026-12-21 ～ 12-27</span></li>
 <li><a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/weekly/2026-W51.md" target="_blank" rel="noopener">第 0 期（試刊號）・2026-W51</a> <span class="meta">2026-12-14 ～ 12-20</span></li>
 <li><a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/analyses/2026-12-24-clickstack.md" target="_blank" rel="noopener">專案深度分析 #1：ClickHouse/ClickStack</a> <span class="meta">2026-12-24（讀文件與 repo 資料，未實測）</span></li>
-<li>第 1 期（正式版）<span class="meta">預定 2026-12-28 發布</span></li>
 </ul>
 <p><a href="archive.html">查看完整歷史存檔頁 →</a></p>
 </section>
 </main>
-<footer>篩選原則：排除刷星嫌疑、純清單與話題型專案；同類只留最能回答「適合誰」的。資料來源：gittrend.io 週榜（試刊號），正式版改用 GitHub API。歷史存檔與深度分析見 <a href="archive.html">存檔頁</a>。</footer>
+<footer>篩選原則：排除刷星嫌疑、純清單與話題型專案；同類只留最能回答「適合誰」的。資料來源：GitHub Search API，星星數字為 2026-12-28 總星數快照；本週值得試 webxtract 為實測，其餘為讀 README 與 repo 資料。歷史存檔與深度分析見 <a href="archive.html">存檔頁</a>。</footer>
 <script>
 const items=[
-{n:"Ray-lea/Argus",c:"開發工具",s:"+11.1k",d:"Rust 寫的 Windows 工作管理員，快又輕。",w:"Windows 開發者、對 Rust GUI 有興趣的人",v:"值得試"},
-{n:"ClickHouse/ClickStack",c:"後端",s:"+10.0k",d:"開源可觀測性平台，統一 logs、metrics、traces。",w:"後端／SRE、評估 Datadog 替代方案的團隊",v:"值得關注"},
-{n:"LewisOrton/tailremote",c:"開發工具",s:"+10.4k",d:"0.5 MB 的遠端桌面，透過 Tailscale 或區網連線。",w:"常遠端連回自己電腦的人",v:"觀望"},
-{n:"gelenmedya/rustyfiles",c:"開發工具",s:"+7.7k",d:"Rust 寫的檔案管理員，雙窗格、快速預覽。",w:"受夠 Finder／檔案總管速度的人",v:"值得試"},
-{n:"jonathanmuller/NoModem",c:"其他",s:"+5.2k",d:"用 ESP32-S3 以軟體定義無線電實作 LTE。",w:"嵌入式、無線通訊愛好者",v:"當技術展示看"},
-{n:"gary23w/f-ck_data_brokers",c:"資安",s:"+4.8k",d:"自動向資料仲介要求刪除個資的 Python 腳本。",w:"在意隱私的人",v:"概念值得學"},
-{n:"shanraisshan/claude-code-best-practice",c:"AI",s:"+4.6k",d:"Claude Code 實戰指南：Subagents、Skills、Hooks、MCP。",w:"正在用 Claude Code 的開發者",v:"值得收藏"},
-{n:"debpalash/VoiceStudio",c:"AI",s:"+4.5k",d:"本地運行的語音工作室，聲音克隆與配音。",w:"做影音內容、需要配音的人",v:"值得試"},
-{n:"magnitudedev/magnitude",c:"AI",s:"+4.4k",d:"把大模型攤到 GPU+RAM+SSD 上跑的推論引擎。",w:"想在本機跑大模型的人",v:"觀望"},
-{n:"mksglu/context-mode",c:"AI",s:"+4.1k",d:"幫 coding agent 省 context，本地、零遙測。",w:"重度使用 coding agent 的人",v:"值得試"}
+{n:"fursonek/smooth",c:"開發工具",s:"8,887",d:"Rust 寫的 Windows 11 shell：工作列、開始選單、Alt+Tab 一個原生程式搞定。",w:"Windows 11 使用者、對 Rust 桌面應用有興趣的人",v:"值得試（謹慎）"},
+{n:"yetone/alma",c:"AI",s:"6,991",d:"AI agent harness 與 GUI 用戶端，桌機手機都能回應 agent。",w:"同時跑多個 coding agent、常需要中途介入的人",v:"值得關注"},
+{n:"anomalyco/bloodshot",c:"其他",s:"4,661",d:"用 Blood 語言寫的 code-first 影視工作室，一部片編譯成約 5 MB。",w:"程式化生成影音內容、對新語言好奇的開發者",v:"當技術展示看"},
+{n:"context-dot-dev/blood-browser",c:"開發工具",s:"3,351",d:"從零寫的 headless browser，無 Chromium 內核，26 MB 單一檔案。",w:"做網頁抓取、自動化測試的人",v:"觀望"},
+{n:"cihataykas/talktofit-3d-exercises",c:"其他",s:"1,330",d:"680 個健身動作的 3D 圖庫，約 160 KB 動作檔即時繪製。",w:"做健身／健康 App 的開發者",v:"值得試"},
+{n:"everettjf/PocketNT",c:"其他",s:"1,317",d:"在 Android 上原生跑未修改的 Windows ARM64 程式。",w:"系統程式、相容層技術愛好者",v:"當技術展示看"},
+{n:"whstudio123/ChipCell",c:"其他",s:"1,285",d:"單晶片 LTE 基地台：一顆 ESP32-S31 讓手機連上 4G 載入頁面。",w:"嵌入式、無線通訊愛好者",v:"當技術展示看，不要隨便上電"},
+{n:"Sujalx77/Rustyrar",c:"開發工具",s:"1,090",d:"Rust 原生壓縮檔管理員，支援 ZIP、RAR、7Z 等 8 種以上格式。",w:"常處理壓縮檔、想要原生選擇的人",v:"值得試"},
+{n:"taehnkim/webxtract",c:"資料",s:"978",d:"99 KB 的 HTML 內容萃取器，零依賴，本期實測通過。",w:"做爬蟲、閱讀器、RAG 前處理的人",v:"值得試（本週值得試，實測）"},
+{n:"erfanzar/inferrax",c:"AI",s:"965",d:"Rust + Metal 的 Apple Silicon 原生 LLM 推論引擎。",w:"用 Mac 本機跑大模型的人",v:"觀望"}
 ];
 const cats=["全部",...new Set(items.map(i=>i.c))];
 const filters=document.getElementById('filters'),grid=document.getElementById('grid');
 function render(cat){
- grid.innerHTML=items.filter(i=>cat==="全部"||i.c===cat).map((i,idx)=>`<article class="card"><h3>${idx+1}. <a href="https://github.com/${i.n}" target="_blank" rel="noopener">${i.n}</a></h3><p class="meta"><span class="tag">${i.c}</span>本週 ${i.s} 星</p><p>${i.d}</p><p><strong>適合誰：</strong>${i.w}</p><p><strong>值不值得試：</strong>${i.v}</p></article>`).join('');
+ grid.innerHTML=items.map((i,idx)=>({...i,r:idx+1})).filter(i=>cat==="全部"||i.c===cat).map(i=>`<article class="card"><h3>${i.r}. <a href="https://github.com/${i.n}" target="_blank" rel="noopener">${i.n}</a></h3><p class="meta"><span class="tag">${i.c}</span>總星數 ${i.s}</p><p>${i.d}</p><p><strong>適合誰：</strong>${i.w}</p><p><strong>值不值得試：</strong>${i.v}</p></article>`).join('');
  [...filters.children].forEach(b=>b.classList.toggle('active',b.textContent===cat));
 }
 cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>render(c);filters.appendChild(b);});

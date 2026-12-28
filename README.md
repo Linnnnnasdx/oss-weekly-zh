@@ -8,22 +8,22 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 **https://linnnnnasdx.github.io/oss-weekly-zh/**（[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
 
-## 最新一期：第 0 期（試刊號）2026-12-14 ～ 12-20
+## 最新一期：第 1 期 2026-12-21 ～ 12-27（2026-12-28 發布）
 
 | # | 專案 | 分類 | 一句話 |
-|---|------|------|--------|
-| 1 | [Ray-lea/Argus](https://github.com/Ray-lea/Argus) | 開發工具 | Rust 寫的 Windows 工作管理員，快又輕 |
-| 2 | [ClickHouse/ClickStack](https://github.com/ClickHouse/ClickStack) | 後端 | 開源可觀測性平台，統一 logs、metrics、traces |
-| 3 | [LewisOrton/tailremote](https://github.com/LewisOrton/tailremote) | 開發工具 | 0.5 MB 的遠端桌面 |
-| 4 | [gelenmedya/rustyfiles](https://github.com/gelenmedya/rustyfiles) | 開發工具 | Rust 檔案管理員，雙窗格快速預覽 |
-| 5 | [jonathanmuller/NoModem](https://github.com/jonathanmuller/NoModem) | 其他 | ESP32-S3 軟體定義 LTE |
-| 6 | [gary23w/f-ck_data_brokers](https://github.com/gary23w/f-ck_data_brokers) | 資安 | 自動向資料仲介要求刪除個資 |
-| 7 | [shanraisshan/claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) | AI | Claude Code 實戰指南 |
-| 8 | [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio) | AI | 本地語音克隆與配音工作室 |
-| 9 | [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude) | AI | 本機大模型推論引擎 |
-| 10 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | AI | 幫 coding agent 省 context |
+|---|------|------|------|
+| 1 | [fursonek/smooth](https://github.com/fursonek/smooth) | 開發工具 | Rust 寫的 Windows 11 shell |
+| 2 | [yetone/alma](https://github.com/yetone/alma) | AI | AI agent harness 與 GUI 用戶端 |
+| 3 | [anomalyco/bloodshot](https://github.com/anomalyco/bloodshot) | 其他 | 用寫程式的方式做電影 |
+| 4 | [context-dot-dev/blood-browser](https://github.com/context-dot-dev/blood-browser) | 開發工具 | 從零寫的 headless browser |
+| 5 | [cihataykas/talktofit-3d-exercises](https://github.com/cihataykas/talktofit-3d-exercises) | 其他 | 680 個動作的 3D 健身圖庫 |
+| 6 | [everettjf/PocketNT](https://github.com/everettjf/PocketNT) | 其他 | 在 Android 上原生跑 Windows ARM64 程式 |
+| 7 | [whstudio123/ChipCell](https://github.com/whstudio123/ChipCell) | 其他 | 單晶片 LTE 基地台 |
+| 8 | [Sujalx77/Rustyrar](https://github.com/Sujalx77/Rustyrar) | 開發工具 | Rust 壓縮檔管理員 |
+| 9 | [taehnkim/webxtract](https://github.com/taehnkim/webxtract) | 資料 | 99 KB 的 HTML 內容萃取器（本週值得試，已實測） |
+| 10 | [erfanzar/inferrax](https://github.com/erfanzar/inferrax) | AI | Apple Silicon 原生推論引擎 |
 
-完整介紹（這是什麼、適合誰、值不值得試）見 [weekly/2026-W51.md](weekly/2026-W51.md) 或網站。
+完整介紹（這是什麼、適合誰、值不值得試）見 [weekly/2026-W53.md](weekly/2026-W53.md) 或網站。
 
 ## 篩選原則
 
@@ -34,9 +34,9 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 ## 歷史存檔與深度分析
 
 - [歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html) — 歷期排行榜與深度分析索引
-- [第 0 期（試刊號）2026-W51](weekly/2026-W51.md) — 2026-12-14 ～ 12-20
+- [第 1 期 2026-W53](weekly/2026-W53.md) — 2026-12-21 ～ 12-27（[候選清單](candidates/2026-W53.md)）
 - [專案深度分析 #1：ClickHouse/ClickStack](analyses/2026-12-24-clickstack.md) — 2026-12-24（讀文件與 repo 資料，未實測）
-- 第 1 期（正式版）預定 2026-12-28 發布，[候選清單](candidates/2026-W53.md)已於 2026-12-27 預備
+- [第 0 期（試刊號）2026-W51](weekly/2026-W51.md) — 2026-12-14 ～ 12-20
 
 ## 技術架構
 
