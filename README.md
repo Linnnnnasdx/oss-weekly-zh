@@ -1,12 +1,12 @@
 # 開源精選週報 oss-weekly-zh
 
-繁體中文開源精選週報：每週從 GitHub 熱門專案精選 10 個，用繁中說明這是什麼、適合誰、值不值得試，避開炒作與刷星專案。排行榜以 RWD 網站呈現，最新一期頁主榜下方直接展開 11 個分類的每週 Top 10 數據榜，附歷史存檔。
+繁體中文開源精選週報：每週從 GitHub 熱門專案精選 10 個，用繁中說明這是什麼、適合誰、值不值得試，避開炒作與刷星專案。排行榜以 RWD 網站呈現，附歷史存檔與分類篩選；另有 11 個分類的每週 Top 10 數據榜。
 
 A Traditional Chinese weekly digest of open source projects: 10 hand-picked trending GitHub repos each week, explained in zh-TW — what it is, who it's for, and whether it's worth trying. Presented as a responsive website with archives and category filters.
 
 ## 網站
 
-**[https://linnnnnasdx.github.io/oss-weekly-zh/](https://linnnnnasdx.github.io/oss-weekly-zh/)**（首頁含主榜與 11 類分類榜・[分類榜直達頁](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)・[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
+**[https://linnnnnasdx.github.io/oss-weekly-zh/](https://linnnnnasdx.github.io/oss-weekly-zh/)**（[分類榜](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)・[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
 
 ## 最新一期：第 1 期 2026-12-21 ～ 12-27（2026-12-28 發布）
 
@@ -27,10 +27,9 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 ## 分類排行榜
 
-11 個分類（AI、開發工具、前端、後端、資料、資安、桌面與生產力、行動裝置、遊戲、DevOps 與基礎設施、自架服務）每週各一份 Top 10 數據榜，一句話繁中介紹，未實測；「其他」只作標籤不做榜。週一與主榜一起發布，並直接展開在最新一期首頁主榜下方，讀者不用跳頁；`categories.html` 保留為直達頁。
+主榜之外，11 個分類（AI、開發工具、前端、後端、資料、資安、桌面與生產力、行動裝置、遊戲、DevOps 與基礎設施、自架服務）每週各一份 Top 10 數據榜，一句話繁中介紹，未實測；「其他」只作標籤不做榜。週一與主榜一起發布。
 
-- [最新一期首頁分類區](https://linnnnnasdx.github.io/oss-weekly-zh/#categories)（主榜下方直接展開 11 類）
-- [分類榜直達頁](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)
+- [分類榜網站頁](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)
 - [2026-W53 分類榜原文](weekly/categories/2026-W53.md) — 本期尚無上週基準，以期間內新建專案總星數排序（2026-12-28 快照）；下期起改本週星星成長，基準快照在 [data/snapshots/](data/snapshots/)
 
 ## 篩選原則
@@ -58,7 +57,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 - `data/snapshots/` — 每週星數基準快照（JSON，供下週計算成長）
 - `candidates/` — 每週日預備的下期候選清單（篩選過程與備選名單）
 - `analyses/` — 專案深度分析
-- `docs/` — 網站（GitHub Pages 上線版，首頁含主榜 + 11 類分類榜，另有分類榜直達頁、歷史存檔頁、robots.txt、sitemap.xml）
+- `docs/` — 網站（GitHub Pages 上線版，含首頁、歷史存檔頁、robots.txt、sitemap.xml）
 - `site/` — 網站靜態版原始檔（與 `docs/` 同步維護，改網站時兩份都要更新）
 - `backend/` — FastAPI 後端與抓取腳本（建置中）
 - `CHANGELOG.md` — 每日更新紀錄
