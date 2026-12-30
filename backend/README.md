@@ -3,10 +3,11 @@
 Python 3.12 + FastAPI。負責抓 GitHub API、篩選分類、保存歷史數據，
 並提供排行榜、分類、搜尋與歷史期數 API 給前端（Vue 3 + Vite）使用。
 
-目前階段：**骨架 + 資料庫 schema + 候選抓取與自動分類腳本**（2026-12-28）。
-已有根目錄與健康檢查 endpoint、SQLite 資料庫 schema（分類、期數、
-專案），以及 GitHub API 抓取腳本（熱門候選清單存進資料庫）；
-排行榜 API 在後續步驟加入。期間網站由 `docs/` 的靜態版維持上線，
+目前階段：**骨架 + 資料庫 schema + 候選抓取／自動分類 + 分類榜成長排名**
+（2026-12-30）。已有根目錄與健康檢查 endpoint、SQLite 資料庫 schema
+（分類、期數、專案）、GitHub API 抓取腳本（熱門候選清單存進資料庫），
+以及由星數快照計算 11 類分類榜本週成長的排名模組；排行榜 API 在後續
+步驟加入。期間網站由 `docs/` 的靜態版維持上線，
 不中斷。
 
 ## 結構
@@ -19,11 +20,13 @@ backend/
 │   ├── db.py         # SQLite 連線、初始化、分類種子資料
 │   ├── schema.sql    # 資料庫 schema（分類／期數／專案／期數-專案關聯）
 │   ├── fetch.py      # GitHub API 候選抓取（存進 projects 表）
+│   ├── rankings.py   # 分類榜本週成長排名（讀 star_snapshots）
 │   └── main.py       # FastAPI app factory、/ 與健康檢查、啟動時建表
 ├── tests/
 │   ├── test_health.py
 │   ├── test_db.py
-│   └── test_fetch.py
+│   ├── test_fetch.py
+│   └── test_rankings.py
 ├── requirements.txt
 └── requirements-dev.txt
 ```
@@ -69,6 +72,24 @@ python -m app.fetch --dry-run          # 只印出，不寫資料庫
 未登入的 Search API 限流為每分鐘 10 次；設定環境變數
 `GITHUB_TOKEN` 可提高到每分鐘 30 次（token 只從環境讀取，不存入
 資料庫、不印出）。
+
+## 分類榜：本週成長排名
+
+11 個分類榜依近 7 天星星成長排序（不是總星數，避免同一批知名專案
+每週霸榜）。`app/rankings.py` 從 `star_snapshots` 計算：目前值是窗口內
+最新快照，基準是窗口起點（含）之前最新快照，基準日期逐列標明；沒有
+基準的新專案以總星數為代理並標記 `new_total_proxy`（Markdown 輸出以
+† 標示），編輯發布前可逐一查證。封存專案與「其他」標籤不入榜，窗口內
+無新快照的專案視為資料過期、不排名。
+
+每週匯出的 `data/snapshots/YYYY-MM-DD.json` 可匯回任何新資料庫重建基準
+（冪等，不覆寫已人工分類的專案），下週一發布前先匯入上週基準再排名：
+
+```bash
+cd backend
+python -m app.rankings --import-snapshot ../data/snapshots/2026-12-28.json --end 2027-01-04
+python -m app.rankings --end 2027-01-04 --format json   # 機器可讀版
+```
 
 ## 本地執行
 
