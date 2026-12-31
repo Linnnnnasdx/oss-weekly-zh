@@ -43,6 +43,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 - [歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html) — 歷期排行榜與深度分析索引
 - [分類榜 2026-W53](weekly/categories/2026-W53.md) — 11 類 × Top 10 數據榜
 - [第 1 期 2026-W53](weekly/2026-W53.md) — 2026-12-21 ～ 12-27（[候選清單](candidates/2026-W53.md)）
+- [專案深度分析 #3：yetone/alma](analyses/2026-12-31-alma.md) — 2026-12-31（讀文件與 repo 資料，未實測）
 - [專案深度分析 #2：fursonek/smooth](analyses/2026-12-29-smooth.md) — 2026-12-29（讀文件與 repo 資料，未實測）
 - [專案深度分析 #1：ClickHouse/ClickStack](analyses/2026-12-24-clickstack.md) — 2026-12-24（讀文件與 repo 資料，未實測）
 - [第 0 期（試刊號）2026-W51](weekly/2026-W51.md) — 2026-12-14 ～ 12-20
