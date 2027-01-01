@@ -31,6 +31,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 - [分類榜網站頁](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)
 - [2026-W53 分類榜原文](weekly/categories/2026-W53.md) — 本期尚無上週基準，以期間內新建專案總星數排序（2026-12-28 快照）；下期起改本週星星成長，基準快照在 [data/snapshots/](data/snapshots/)
+- [分類榜期中成長追蹤（2027-01-01）](weekly/categories/2026-W53-growth-check-2027-01-01.md) — 110 個入榜專案重查星數與 2026-12-28 基準對照，含查無 repo 勘誤與異常跳升待查標記
 
 ## 篩選原則
 

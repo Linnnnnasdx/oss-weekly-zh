@@ -2,6 +2,12 @@
 
 本專案每日一筆有實質內容的更新；每週一發布新一期排行榜。以下依日期倒序記錄。
 
+## 2027-01-01（週五）— 分類榜期中成長追蹤與勘誤
+
+- [weekly/categories/2026-W53-growth-check-2027-01-01.md](weekly/categories/2026-W53-growth-check-2027-01-01.md)：週五分類資料更新。第一期分類榜 110 個入榜專案逐一重查星數（GitHub Search API，2027-01-01），與 2026-12-28 基準對照：108 個查到、4 天合計 +21,088 星，成長前四為 fursonek/smooth +5,001、everettjf/PocketNT +2,982、context-dot-dev/blood-browser +2,434、yetone/alma +1,281；並記錄 Blood 生態系跨類同步衝高、資安／DevOps／後端成長薄等下期編輯注意事項。
+- 勘誤：資安第 2 名 owencherry/NemesIIS-Shield 與 DevOps 第 6 名 XiNian-dada/magpie-pirten-continuation 查無（可能已刪除、轉私有或改名，未推測原因），已在分類榜原文文末加註，下期若仍查無將排除並註明；資料類 sunilding1999/sql-compare-15-pro 9→162 星（+1,700%）標記為異常跳升待查，發布前需查證星數來源。
+- README 與分類榜網站頁（`site/`／`docs/` 同步）加入期中追蹤連結；歷史榜單名次與星數不回改。
+
 ## 2026-12-31（週四）— 專案深度分析第 3 篇
 
 - [yetone/alma](analyses/2026-12-31-alma.md)：第 1 期第 2 名的深度分析。星星數 2026-12-31 查閱為 8,288（12-28 快照 6,991，三天 +1,297）、open issues 1,265；標明讀 README、AGENTS.md、SECURITY.md 與 repo／issue／commit 資料，未實測。
