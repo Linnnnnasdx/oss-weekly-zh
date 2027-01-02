@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排名方法｜開源精選週報 oss-weekly-zh</title>
+<meta name="description" content="開源精選週報的排名方法：主榜編輯精選與分類數據榜的差別、星數快照與本週成長的計算、代理指標、排除與勘誤規則。">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0969da">
+<link rel="canonical" href="https://linnnnnasdx.github.io/oss-weekly-zh/methodology.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="開源精選週報 oss-weekly-zh">
+<meta property="og:title" content="排名方法｜開源精選週報 oss-weekly-zh">
+<meta property="og:description" content="主榜與分類榜怎麼排、星數成長怎麼算、哪些專案會被排除、錯誤怎麼更正。">
+<meta property="og:url" content="https://linnnnnasdx.github.io/oss-weekly-zh/methodology.html">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="排名方法｜開源精選週報 oss-weekly-zh">
+<meta name="twitter:description" content="主榜與分類榜怎麼排、星數成長怎麼算、哪些專案會被排除、錯誤怎麼更正。">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--card:#f7f7f8;--accent:#0969da;--border:#e1e4e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9aa4b2;--card:#161b22;--accent:#58a6ff;--border:#30363d}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+header,main,footer{max-width:820px;margin:0 auto;padding:20px}
+@media(max-width:640px){header,main,footer{padding:14px}}
+h1{font-size:clamp(24px,5vw,34px);margin:8px 0}h2{margin-top:32px;border-top:1px solid var(--border);padding-top:16px}
+.sub,.meta{color:var(--muted)}a{color:var(--accent);text-decoration:none}
+nav{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0 4px}nav a{font-weight:600}
+.callout{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px}
+table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+footer{color:var(--muted);font-size:14px}code{font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header>
+<h1>排名方法</h1>
+<p class="sub">這份週報有兩種榜，排法完全不同。這頁把規則寫死，方便讀者判斷每一名的可信程度，也方便我們自己每週照同一套規則執行。最後更新：2027-01-02。</p>
+<nav aria-label="主要導覽"><a href="./">最新一期</a><a href="categories.html">分類榜</a><a href="archive.html">歷史存檔</a><a href="methodology.html" aria-current="page">排名方法</a><a href="https://github.com/Linnnnnasdx/oss-weekly-zh" target="_blank" rel="noopener">GitHub repo</a></nav>
+</header>
+<main>
+<section aria-labelledby="two">
+<h2 id="two">兩種榜，不要混著讀</h2>
+<table>
+<tr><th></th><th>主榜精選 Top 10</th><th>分類榜（11 類 × Top 10）</th></tr>
+<tr><td><strong>性質</strong></td><td>編輯精選：人工從候選池挑選</td><td>數據榜：自動抓取＋topic／關鍵字分類，人工只修正明顯誤判</td></tr>
+<tr><td><strong>回答的問題</strong></td><td>這是什麼、適合誰、值不值得試</td><td>這一類本週哪些專案星數成長最快</td></tr>
+<tr><td><strong>實測</strong></td><td>每期標明「本週值得試」是否實測；其餘為讀 README 與 repo 資料，會逐項註明</td><td>未實測，一句話介紹來自 repo 描述與 README</td></tr>
+<tr><td><strong>星數角色</strong></td><td>入選參考，不是排名依據</td><td>排名依據（見下方成長計算）</td></tr>
+</table>
+<p>分類共 11 類：AI、開發工具、前端、後端、資料、資安、桌面與生產力、行動裝置、遊戲、DevOps 與基礎設施、自架服務。「其他」只作主榜標籤，不做分類榜；同一專案只進一個主分類。</p>
+</section>
+
+<section aria-labelledby="growth">
+<h2 id="growth">分類榜的「本週成長」怎麼算</h2>
+<ul>
+<li><strong>資料來源</strong>：GitHub Search API。每週發布時把入榜與候選池專案的星數存成基準快照（repo 的 <code>data/snapshots/</code>），下週以同一專案兩次快照相減，得到本週成長。</li>
+<li><strong>基準日逐列標明</strong>：基準取窗口起點（含）之前最新的一次快照，榜單會註明實際基準日期，不假裝每列都是剛好 7 天。</li>
+<li><strong>沒有基準的新專案</strong>：以總星數作為代理指標排序，並以 † 標記。代理值和真實成長不可直接比較，看到 † 就代表「這是新專案，成長還沒得算」。</li>
+<li><strong>不入榜的情況</strong>：已封存（archived）的專案、「其他」標籤、以及窗口內沒有新快照的過期資料——寧可榜單變短，也不拿舊數字湊數。</li>
+<li><strong>同分排序</strong>：依總星數、再依專案名決定順序，讓同一份資料重跑得到同一份榜單。</li>
+</ul>
+<div class="callout">
+<p><strong>第一期是例外。</strong>2026-W53 分類榜（2026-12-28 發布）當時沒有上週基準，以「期間內新建專案的總星數」排序，文中已註明為代理指標。2027-01-04 發布的第 2 期起，分類榜改用上述真實成長排名。第一期的名次不會回頭重算。</p>
+</div>
+</section>
+
+<section aria-labelledby="exclude">
+<h2 id="exclude">排除與異常處理</h2>
+<ul>
+<li>排除刷星嫌疑、純清單型 repo、無 README、話題型非工具專案；模板化批量產生的仿冒 repo 群整群排除，不逐一上榜再逐一刪。</li>
+<li>星數異常跳升（例如一週內從個位數跳到百位數）先標記「異常待查」，查證來源前不把成長寫成確定結論。</li>
+<li>主榜同類專案只留最能回答「適合誰」的一個，再熱門也不重複佔位。</li>
+</ul>
+</section>
+
+<section aria-labelledby="corrections">
+<h2 id="corrections">勘誤規則</h2>
+<ul>
+<li>歷史榜單的名次與星數<strong>不回改</strong>：那是發布當下的快照。發現錯誤時在原文文末加勘誤註記，寫清查證日期與結果。</li>
+<li>入榜後查無的 repo（可能已刪除、轉私有或改名）在原文加註；下一期仍查無就排除並註明，不推測原因。</li>
+<li>期中追蹤（例如 2027-01-01 的分類榜成長檢查）獨立成文，不覆寫原榜。</li>
+</ul>
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">這套方法的限制</h2>
+<ul>
+<li>星數衡量的是「被看見」，不是品質、維護狀態或安全性。成長快可能只是上了某個熱門清單或社群轉貼。</li>
+<li>候選池來自 Search API 的查詢條件，冷門但優質、或關鍵字沒被涵蓋的專案可能根本沒進池子；主榜的「遺珠」段落就是為此保留。</li>
+<li>自動分類靠 topic 與關鍵字，邊界專案（例如 AI 開發工具）可能被分到次佳類別；人工修正會在當期註明。</li>
+<li>未實測的介紹只保證「repo 這樣宣稱」，不保證宣稱成立。標明實測的項目才代表我們真的跑過。</li>
+</ul>
+<p>規則有變動時會先更新這頁並在 <a href="https://github.com/Linnnnnasdx/oss-weekly-zh/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a> 記錄，不會默默改排法。</p>
+</section>
+</main>
+<footer>開源精選週報 oss-weekly-zh・每週一發布主榜與分類榜・<a href="./">最新一期</a>・<a href="categories.html">分類榜</a>・<a href="archive.html">歷史存檔</a></footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 
 ## 網站
 
-**[https://linnnnnasdx.github.io/oss-weekly-zh/](https://linnnnnasdx.github.io/oss-weekly-zh/)**（[分類榜](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)・[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)）
+**[https://linnnnnasdx.github.io/oss-weekly-zh/](https://linnnnnasdx.github.io/oss-weekly-zh/)**（[分類榜](https://linnnnnasdx.github.io/oss-weekly-zh/categories.html)・[歷史存檔頁](https://linnnnnasdx.github.io/oss-weekly-zh/archive.html)・[排名方法](https://linnnnnasdx.github.io/oss-weekly-zh/methodology.html)）
 
 ## 最新一期：第 1 期 2026-12-21 ～ 12-27（2026-12-28 發布）
 
@@ -34,6 +34,8 @@ A Traditional Chinese weekly digest of open source projects: 10 hand-picked tren
 - [分類榜期中成長追蹤（2027-01-01）](weekly/categories/2026-W53-growth-check-2027-01-01.md) — 110 個入榜專案重查星數與 2026-12-28 基準對照，含查無 repo 勘誤與異常跳升待查標記
 
 ## 篩選原則
+
+完整規則見網站的[排名方法頁](https://linnnnnasdx.github.io/oss-weekly-zh/methodology.html)：主榜編輯精選與分類數據榜的差別、本週成長的快照計算與 † 代理指標、排除與勘誤規則。
 
 - 排除刷星嫌疑、純清單型 repo、無 README、話題型非工具專案。
 - 同類專案再熱門，也只留最能回答「適合誰」的。
